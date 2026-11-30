@@ -170,6 +170,8 @@ def _draw_curves(
     Args:
         ax: The axes to draw on.
         data_dict: Dictionary mapping distances to (p_vals, lep_vals, lep_errors).
+        colors: Mapping from distance to matplotlib colour, e.g. from
+            ``threshold_distance_colors``.
         markersize: Marker size for the data points.
         capsize: Error-bar cap size.
         label: Whether to label curves for the legend.
