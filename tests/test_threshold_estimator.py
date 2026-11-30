@@ -13,7 +13,7 @@ class TestThresholdEstimator:
         """Test that the math for the standard error works correctly."""
         assert get_error_bar(0.0, 100) == pytest.approx(0.0)
         expected_error = math.sqrt((0.5 * 0.5) / 100)
-        assert math.isclose(get_error_bar(0.5, 100), expected_error)
+        assert get_error_bar(0.5, 100) == pytest.approx(expected_error)
 
     def test_estimator_initialisation(self):
         """Test that the estimator initialises correctly with default values."""
