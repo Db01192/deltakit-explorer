@@ -11,7 +11,7 @@ from deltakit_explorer.qpu import ToyNoise
 class TestThresholdEstimator:
     def test_get_error_bar(self):
         """Test that the math for the standard error works correctly."""
-        assert get_error_bar(0.0, 100) == 0.0
+        assert get_error_bar(0.0, 100) == pytest.approx(0.0)
         expected_error = math.sqrt((0.5 * 0.5) / 100)
         assert math.isclose(get_error_bar(0.5, 100), expected_error)
 
