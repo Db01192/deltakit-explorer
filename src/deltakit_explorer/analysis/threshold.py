@@ -188,14 +188,10 @@ class ThresholdEstimator:
 
             if gap <= combined_error:
                 warnings.warn(
-                    "d=(%d, %d): error bars still overlap at p=%.6g with %d shots; "
-                    "stopping search at bracket [%.6g, %.6g].",
-                    d_low,
-                    d_high,
-                    mid_p,
-                    current_shots,
-                    current_min,
-                    current_max,
+                    f"d=({d_low}, {d_high}): error bars still overlap at "
+                    f"p={mid_p:.6g} with {current_shots} shots; "
+                    f"stopping search at bracket [{current_min:.6g}, {current_max:.6g}].",
+                    stacklevel=2,
                 )
                 half_width = (current_max - current_min) / 2.0
                 if gap_at_min is not None and gap_at_max is not None:
